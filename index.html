@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>母亲节快乐 - 献给最爱</title>
+    <style>
+        :root {
+            --bg-deep: #1a0a2e;
+            --gold: #f0c868;
+            --gold-light: #ffe9a8;
+            --rose: #ff6b8a;
+            --rose-light: #ffb3c6;
+            --pink: #ff8fab;
+            --white-soft: #fff5f7;
+            --card-bg: rgba(30, 10, 40, 0.55);
+            --glow-pink: #ff6b9d;
+            --glow-purple: #c77dff;
+            --petal-1: #ff6b8a;
+            --petal-2: #ff8fa3;
+            --petal-3: #ffb3c6;
+            --petal-4: #fff0f3;
+            --petal-5: #ff4757;
+            --petal-6: #ffc2d1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'STHeiti', sans-serif;
+            background: var(--bg-deep);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-overflow-scrolling: touch;
+            cursor: default;
+        }
+
+        /* ============ 背景光晕 ============ */
+        .bg-aura {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+            animation: auraPulse 6s ease-in-out infinite;
+        }
+        .bg-aura.aura-1 {
+            width: 60vw;
+            height: 60vw;
+            max-width: 500px;
+            max-height: 500px;
+            background: radial-gradient(circle, #ff6b9d 0%, transparent 70%);
+            top: -15%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+        .bg-aura.aura-2 {
+            width: 50vw;
+            height: 50vw;
+            max-width: 400px;
+            max-height: 400px;
+            background: radial-gradient(circle, #c77dff 0%, transparent 70%);
+            bottom: -10%;
+            right: -8%;
+            animation-delay: 3s;
+        }
+        .bg-aura.aura-3 {
+            width: 40vw;
+            height: 40vw;
+            max-width: 300px;
+            max-height: 300px;
+            background: radial-gradient(circle, #ffb347 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 1.5s;
+            opacity: 0.35;
+        }
+
+        @keyframes auraPulse {
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            25% {
+                opacity: 0.75;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            50% {
+                opacity: 0.45;
+                transform: translate(-50%, -50%) scale(0.9);
+            }
+            75% {
+                opacity: 0.7;
+                transform: translate(-50%, -50%) scale(1.15);
+            }
+        }
+        .bg-aura.aura-3 {
+            animation: auraPulseCenter 6s ease-in-out infinite;
+        }
+        @keyframes auraPulseCenter {
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                opacity: 0.55;
+                transform: translate(-50%, -50%) scale(1.35);
+            }
+        }
+
+        /* ============ CANVAS ============ */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ============ 主容器 ============ */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 600px;
+            padding: clamp(16px, 4vw, 30px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(18px, 4vw, 28px);
+            pointer-events: auto;
+        }
+
+        /* ============ 顶部标题 ============ */
+        .header-section {
+            text-align: center;
+            animation: fadeInDown 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            opacity: 0;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title-main {
+            font-size: clamp(2rem, 7vw, 3.6rem);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            background: linear-gradient(135deg, #ffd700 0%, #ffec99 25%, #ffb347 50%, #ffd700 75%, #ffe9a8 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: goldShimmer 3s ease-in-out infinite, titleGlow 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(255, 180, 60, 0.5));
+            text-shadow: none;
+            line-height: 1.2;
+        }
+        @keyframes goldShimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+        }
+        @keyframes titleGlow {
+            0%,
+            100% {
+                filter: drop-shadow(0 0 18px rgba(255, 180, 60, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 35px rgba(255, 180, 60, 0.85));
+            }
+        }
+
+        .title-sub {
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            color: #ffc8d6;
+            letter-spacing: 0.12em;
+            margin-top: 6px;
+            font-weight: 400;
+            animation: subtitleFloat 3s ease-in-out infinite;
+            opacity: 0.9;
+        }
+        @keyframes subtitleFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-6px);
+                opacity: 1;
+            }
+        }
+
+        /* ============ 卡片容器（流光边框） ============ */
+        .card-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 24px;
+            padding: 3px;
+            background: conic-gradient(from 0deg,
+                    #ffd700,
+                    #ff6b9d,
+                    #c77dff,
+                    #ffb347,
+                    #ff8fab,
+                    #ffd700);
+            background-size: 200% 200%;
+            animation: borderFlow 5s linear infinite, wrapperGlow 3s ease-in-out infinite;
+            box-shadow:
+                0 0 40px rgba(255, 107, 157, 0.35),
+                0 0 80px rgba(199, 125, 255, 0.25),
+                0 20px 50px rgba(0, 0, 0, 0.4);
+            animation: borderFlow 5s linear infinite, wrapperGlow 3s ease-in-out infinite,
+                fadeInUp 1s 0.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            opacity: 0;
+        }
+        @keyframes borderFlow {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 200% 200%;
+            }
+        }
+        @keyframes wrapperGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(255, 107, 157, 0.35), 0 0 80px rgba(199, 125, 255, 0.25), 0 20px 50px rgba(0, 0, 0, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(255, 107, 157, 0.55), 0 0 110px rgba(199, 125, 255, 0.4), 0 20px 55px rgba(0, 0, 0, 0.45);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ 卡片内部 ============ */
+        .card-inner {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 22px;
+            padding: clamp(24px, 5vw, 40px) clamp(20px, 4vw, 32px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* 卡片内部微光 */
+        .card-inner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(255, 182, 193, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 70%, rgba(255, 215, 0, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+            animation: innerLight 8s ease-in-out infinite;
+        }
+        @keyframes innerLight {
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+            33% {
+                transform: translate(2%, -1%);
+            }
+            66% {
+                transform: translate(-1%, 2%);
+            }
+        }
+
+        .card-inner>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 卡片顶部小花装饰 */
+        .card-flower-top {
+            font-size: clamp(28px, 6vw, 42px);
+            margin-bottom: 8px;
+            animation: flowerBounce 2.5s ease-in-out infinite;
+            display: inline-block;
+            filter: drop-shadow(0 4px 8px rgba(255, 107, 157, 0.4));
+        }
+        @keyframes flowerBounce {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            15% {
+                transform: translateY(-12px) rotate(5deg);
+            }
+            30% {
+                transform: translateY(0) rotate(-3deg);
+            }
+            45% {
+                transform: translateY(-6px) rotate(2deg);
+            }
+            60% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        .card-greeting {
+            font-size: clamp(1.3rem, 4vw, 1.9rem);
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        .card-greeting .highlight {
+            display: inline-block;
+            color: #ffd700;
+            font-size: 1.15em;
+            animation: highlightPulse 2s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        @keyframes highlightPulse {
+            0%,
+            100% {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 0 0 35px rgba(255, 215, 0, 0.8);
+                transform: scale(1.06);
+            }
+        }
+
+        .card-message {
+            font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+            color: #e8d5e0;
+            line-height: 1.9;
+            letter-spacing: 0.03em;
+            margin: 12px 0;
+            text-align: center;
+        }
+        .card-message span.line {
+            display: block;
+            animation: lineFadeIn 0.8s ease forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        .card-message span.line:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+        .card-message span.line:nth-child(2) {
+            animation-delay: 0.7s;
+        }
+        .card-message span.line:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+        .card-message span.line:nth-child(4) {
+            animation-delay: 1.1s;
+        }
+        .card-message span.line:nth-child(5) {
+            animation-delay: 1.3s;
+        }
+        .card-message span.line:nth-child(6) {
+            animation-delay: 1.5s;
+        }
+        @keyframes lineFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 卡片内爱心 */
+        .heart-icon-row {
+            font-size: clamp(24px, 5vw, 36px);
+            letter-spacing: 6px;
+            animation: heartsPulse 2s ease-in-out infinite;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        @keyframes heartsPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            30% {
+                transform: scale(1.2);
+            }
+            60% {
+                transform: scale(0.95);
+            }
+        }
+
+        /* ============ 底部信息 ============ */
+        .footer-section {
+            text-align: center;
+            animation: fadeInUp 1s 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            opacity: 0;
+        }
+        .footer-text {
+            font-size: clamp(0.8rem, 2vw, 0.95rem);
+            color: #d4b8c8;
+            letter-spacing: 0.06em;
+            line-height: 1.6;
+        }
+        .footer-year {
+            font-size: 0.75rem;
+            color: #b895a8;
+            margin-top: 4px;
+            letter-spacing: 0.08em;
+        }
+
+        /* ============ 浮动装饰花朵 ============ */
+        .floating-decorations {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .floating-flower {
+            position: absolute;
+            font-size: clamp(22px, 5vw, 38px);
+            animation: floatAround 8s ease-in-out infinite;
+            filter: drop-shadow(0 4px 12px rgba(255, 107, 157, 0.35));
+            opacity: 0.7;
+        }
+        .floating-flower:nth-child(1) {
+            top: 8%;
+            left: 5%;
+            animation-delay: 0s;
+            animation-duration: 7.5s;
+            font-size: clamp(20px, 4vw, 34px);
+        }
+        .floating-flower:nth-child(2) {
+            top: 12%;
+            right: 6%;
+            animation-delay: 1.5s;
+            animation-duration: 8.5s;
+            font-size: clamp(18px, 3.5vw, 28px);
+        }
+        .floating-flower:nth-child(3) {
+            bottom: 18%;
+            left: 8%;
+            animation-delay: 3s;
+            animation-duration: 9s;
+            font-size: clamp(22px, 4.5vw, 36px);
+        }
+        .floating-flower:nth-child(4) {
+            bottom: 14%;
+            right: 5%;
+            animation-delay: 4.5s;
+            animation-duration: 7.8s;
+            font-size: clamp(16px, 3vw, 26px);
+        }
+        .floating-flower:nth-child(5) {
+            top: 40%;
+            left: 3%;
+            animation-delay: 2s;
+            animation-duration: 10s;
+            font-size: clamp(14px, 2.5vw, 22px);
+        }
+        .floating-flower:nth-child(6) {
+            top: 35%;
+            right: 3%;
+            animation-delay: 5s;
+            animation-duration: 8.2s;
+            font-size: clamp(15px, 2.8vw, 24px);
+        }
+        @keyframes floatAround {
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            15% {
+                transform: translate(15px, -20px) rotate(8deg) scale(1.1);
+            }
+            30% {
+                transform: translate(-8px, -35px) rotate(-5deg) scale(0.9);
+            }
+            45% {
+                transform: translate(-18px, -10px) rotate(10deg) scale(1.05);
+            }
+            60% {
+                transform: translate(5px, 8px) rotate(-3deg) scale(0.95);
+            }
+            75% {
+                transform: translate(20px, -18px) rotate(6deg) scale(1.08);
+            }
+            90% {
+                transform: translate(-10px, -28px) rotate(-7deg) scale(1);
+            }
+        }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 768px) {
+            .bg-aura.aura-1 {
+                width: 70vw;
+                height: 70vw;
+                max-width: 350px;
+                max-height: 350px;
+                top: -10%;
+                left: -15%;
+            }
+            .bg-aura.aura-2 {
+                width: 60vw;
+                height: 60vw;
+                max-width: 280px;
+                max-height: 280px;
+                bottom: -8%;
+                right: -12%;
+            }
+            .bg-aura.aura-3 {
+                width: 50vw;
+                height: 50vw;
+                max-width: 220px;
+                max-height: 220px;
+            }
+            .card-inner {
+                padding: 22px 18px;
+                border-radius: 18px;
+            }
+            .card-wrapper {
+                border-radius: 20px;
+                padding: 2.5px;
+                max-width: 95%;
+            }
+            .floating-flower {
+                opacity: 0.5;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bg-aura {
+                filter: blur(80px);
+            }
+            .bg-aura.aura-1 {
+                width: 80vw;
+                height: 80vw;
+                max-width: 250px;
+                max-height: 250px;
+                top: -8%;
+                left: -20%;
+            }
+            .bg-aura.aura-2 {
+                width: 70vw;
+                height: 70vw;
+                max-width: 200px;
+                max-height: 200px;
+                bottom: -6%;
+                right: -18%;
+            }
+            .bg-aura.aura-3 {
+                width: 55vw;
+                height: 55vw;
+                max-width: 160px;
+                max-height: 160px;
+            }
+            .card-inner {
+                padding: 18px 14px;
+                border-radius: 16px;
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+            }
+            .card-wrapper {
+                border-radius: 18px;
+                padding: 2px;
+                box-shadow: 0 0 25px rgba(255, 107, 157, 0.3), 0 0 50px rgba(199, 125, 255, 0.2), 0 15px 35px rgba(0, 0, 0, 0.35);
+            }
+            .card-message {
+                line-height: 1.8;
+                font-size: 0.85rem;
+            }
+            .card-greeting {
+                font-size: 1.2rem;
+            }
+            .title-main {
+                font-size: 1.7rem;
+            }
+            .floating-flower:nth-child(5),
+            .floating-flower:nth-child(6) {
+                display: none;
+            }
+            .floating-flower {
+                opacity: 0.4;
+                animation-duration: 10s !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .card-inner {
+                padding: 14px 10px;
+            }
+            .card-message {
+                font-size: 0.78rem;
+                line-height: 1.7;
+            }
+            .card-greeting {
+                font-size: 1.05rem;
+            }
+            .title-main {
+                font-size: 1.45rem;
+            }
+            .title-sub {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* ============ 点击涟漪（移动端触摸反馈） ============ */
+        .ripple {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.7) 0%, rgba(255, 107, 157, 0.3) 40%, transparent 70%);
+            animation: rippleOut 0.8s ease-out forwards;
+        }
+        @keyframes rippleOut {
+            from {
+                width: 0;
+                height: 0;
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            to {
+                width: 200px;
+                height: 200px;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* ============ 闪烁星星 ============ */
+        .sparkle-star {
+            position: fixed;
+            pointer-events: none;
+            z-index: 4;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+            box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.6), 0 0 12px 4px rgba(255, 215, 0, 0.4);
+        }
+        @keyframes sparkle {
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.6);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== 背景光晕 ========== -->
+    <div class="bg-aura aura-1"></div>
+    <div class="bg-aura aura-2"></div>
+    <div class="bg-aura aura-3"></div>
+
+    <!-- ========== 粒子画布 ========== -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ========== 浮动装饰花朵 ========== -->
+    <div class="floating-decorations">
+        <span class="floating-flower">🌸</span>
+        <span class="floating-flower">🌺</span>
+        <span class="floating-flower">💐</span>
+        <span class="floating-flower">🌷</span>
+        <span class="floating-flower">✨</span>
+        <span class="floating-flower">💖</span>
+    </div>
+
+    <!-- ========== 闪烁星星（JS动态生成） ========== -->
+    <div id="starsContainer"></div>
+
+    <!-- ========== 主内容 ========== -->
+    <main class="main-container">
+        <!-- 标题 -->
+        <header class="header-section">
+            <h1 class="title-main">母亲节快乐</h1>
+            <p class="title-sub">✿ Happy Mother's Day ✿</p>
+        </header>
+
+        <!-- 卡片 -->
+        <div class="card-wrapper">
+            <div class="card-inner">
+                <div class="card-flower-top">🌸</div>
+                <div class="card-greeting">
+                    亲爱的<span class="highlight">妈妈</span>
+                </div>
+                <div class="card-message">
+                    <span class="line">感谢您无私的爱与付出，</span>
+                    <span class="line">您是我生命中最温暖的阳光。</span>
+                    <span class="line">愿时光温柔，岁月静好，</span>
+                    <span class="line">祝您永远健康、快乐、美丽！</span>
+                    <span class="line">辛苦了，爱你！</span>
+                    <span class="line">💝 母亲节快乐 💝</span>
+                </div>
+                <div class="heart-icon-row">❤️💕💗</div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <footer class="footer-section">
+            <p class="footer-text">愿<br>被岁月温柔以待 🌹</p>
+            <p class="footer-year">— 2026 母亲节 ©By Lty.—</p>
+        </footer>
+    </main>
+
+    <script>
+        (function() {
+            // ==================== CANVAS 粒子系统 ====================
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let petals = [];
+            let goldParticles = [];
+            let burstHearts = [];
+            const isMobile = window.innerWidth <= 768;
+            const isSmallMobile = window.innerWidth <= 480;
+
+            // 根据屏幕尺寸调整粒子数量
+            const petalCount = isSmallMobile ? 28 : isMobile ? 40 : 65;
+            const goldCount = isSmallMobile ? 14 : isMobile ? 22 : 38;
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                // 调整粒子数量
+                const newIsMobile = window.innerWidth <= 768;
+                const newIsSmall = window.innerWidth <= 480;
+                const targetPetalCount = newIsSmall ? 28 : newIsMobile ? 40 : 65;
+                const targetGoldCount = newIsSmall ? 14 : newIsMobile ? 22 : 38;
+                // 平滑调整
+                while (petals.length < targetPetalCount) petals.push(createPetal());
+                while (petals.length > targetPetalCount) petals.pop();
+                while (goldParticles.length < targetGoldCount) goldParticles.push(createGoldParticle());
+                while (goldParticles.length > targetGoldCount) goldParticles.pop();
+            });
+
+            // ========== 花瓣类 ==========
+            function createPetal(startYRandom = true) {
+                return {
+                    x: Math.random() * width,
+                    y: startYRandom ? Math.random() * -height * 0.6 : -(Math.random() * 100 + 20),
+                    size: Math.random() * (isSmallMobile ? 14 : 20) + (isSmallMobile ? 6 : 9),
+                    speedY: Math.random() * 1.3 + 0.7,
+                    speedX: Math.random() * 0.6 - 0.3,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotationSpeed: Math.random() * 0.03 - 0.015,
+                    swayAmount: Math.random() * 0.5 + 0.2,
+                    swaySpeed: Math.random() * 0.02 + 0.008,
+                    swayOffset: Math.random() * Math.PI * 2,
+                    opacity: Math.random() * 0.4 + 0.55,
+                    color: [
+                        '#ff6b8a', '#ff8fa3', '#ffb3c6', '#fff0f3',
+                        '#ff4757', '#ffc2d1', '#ff9eb5', '#ffe4e8'
+                    ][Math.floor(Math.random() * 8)],
+                    widthRatio: Math.random() * 0.4 + 0.6,
+                };
+            }
+
+            function drawPetalShape(ctx, x, y, w, h, rot, color, opacity) {
+                ctx.save();
+                ctx.globalAlpha = opacity;
+                ctx.translate(x, y);
+                ctx.rotate(rot);
+                ctx.beginPath();
+                const hw = w / 2;
+                const hh = h / 2;
+                ctx.moveTo(0, -hh);
+                ctx.bezierCurveTo(hw * 0.9, -hh * 0.6, hw * 0.85, hh * 0.4, 0, hh);
+                ctx.bezierCurveTo(-hw * 0.85, hh * 0.4, -hw * 0.9, -hh * 0.6, 0, -hh);
+                ctx.closePath();
+                const gradient = ctx.createRadialGradient(0, hh * 0.3, hw * 0.1, 0, -hh * 0.3, hw * 0.9);
+                gradient.addColorStop(0, color);
+                gradient.addColorStop(0.5, color);
+                gradient.addColorStop(1, 'rgba(255,255,255,0.15)');
+                ctx.fillStyle = gradient;
+                ctx.fill();
+                // 微细边缘
+                ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+                ctx.lineWidth = 0.4;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // ========== 金色粒子类 ==========
+            function createGoldParticle(startFromBottom = true) {
+                return {
+                    x: Math.random() * width,
+                    y: startFromBottom ? height + Math.random() * 40 : Math.random() * height,
+                    size: Math.random() * 3.5 + 1.2,
+                    speedY: -(Math.random() * 1.2 + 0.5),
+                    speedX: Math.random() * 0.5 - 0.25,
+                    opacity: Math.random() * 0.7 + 0.3,
+                    pulseSpeed: Math.random() * 0.06 + 0.03,
+                    pulseOffset: Math.random() * Math.PI * 2,
+                    twinkle: Math.random() * 0.5 + 0.5,
+                };
+            }
+
+            // ========== 爆裂爱心 ==========
+            function createBurstHeart(x, y) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 3 + 1.5;
+                return {
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2,
+                    size: Math.random() * 10 + 6,
+                    opacity: 1,
+                    life: 1,
+                    decay: Math.random() * 0.02 + 0.015,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: Math.random() * 0.08 - 0.04,
+                };
+            }
+
+            function drawHeartShape(ctx, x, y, size, opacity, rotation) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, opacity);
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                const s = size;
+                ctx.beginPath();
+                ctx.moveTo(0, s * 0.25);
+                ctx.bezierCurveTo(-s * 0.5, -s * 0.15, -s * 0.45, -s * 0.65, 0, -s * 0.35);
+                ctx.bezierCurveTo(s * 0.45, -s * 0.65, s * 0.5, -s * 0.15, 0, s * 0.25);
+                ctx.closePath();
+                const grad = ctx.createRadialGradient(0, -s * 0.2, s * 0.05, 0, s * 0.1, s * 0.7);
+                grad.addColorStop(0, '#ff6b9d');
+                grad.addColorStop(0.6, '#ff3d6f');
+                grad.addColorStop(1, '#c9184a');
+                ctx.fillStyle = grad;
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                ctx.lineWidth = 0.6;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // ========== 初始化粒子 ==========
+            function initParticles() {
+                petals = [];
+                goldParticles = [];
+                for (let i = 0; i < petalCount; i++) {
+                    petals.push(createPetal());
+                }
+                for (let i = 0; i < goldCount; i++) {
+                    goldParticles.push(createGoldParticle(false));
+                }
+            }
+            initParticles();
+
+            // ========== 动画循环 ==========
+            let time = 0;
+
+            function animate(timestamp) {
+                time = timestamp;
+                ctx.clearRect(0, 0, width, height);
+
+                // --- 绘制金色粒子（在花瓣下方） ---
+                for (let i = 0; i < goldParticles.length; i++) {
+                    const p = goldParticles[i];
+                    p.y += p.speedY;
+                    p.x += p.speedX + Math.sin(time * 0.001 + p.pulseOffset) * 0.3;
+
+                    const pulse = Math.sin(time * p.pulseSpeed + p.pulseOffset) * 0.35 + 0.65;
+                    const currentOpacity = p.opacity * pulse * p.twinkle;
+                    const currentSize = p.size * (0.7 + pulse * 0.5);
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, currentOpacity);
+                    const glowGrad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, currentSize * 5);
+                    glowGrad.addColorStop(0, 'rgba(255,215,0,0.9)');
+                    glowGrad.addColorStop(0.25, 'rgba(255,200,50,0.6)');
+                    glowGrad.addColorStop(0.6, 'rgba(255,180,20,0.15)');
+                    glowGrad.addColorStop(1, 'rgba(255,150,0,0)');
+                    ctx.fillStyle = glowGrad;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, currentSize * 5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#fffef5';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, currentSize * 0.7, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    // 重置到屏幕外
+                    if (p.y < -60) {
+                        p.y = height + Math.random() * 40;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -30) p.x = width + 30;
+                    if (p.x > width + 30) p.x = -30;
+                }
+
+                // --- 绘制花瓣 ---
+                for (let i = 0; i < petals.length; i++) {
+                    const p = petals[i];
+                    p.y += p.speedY;
+                    const sway = Math.sin(time * p.swaySpeed + p.swayOffset) * p.swayAmount;
+                    p.x += p.speedX + sway;
+                    p.rotation += p.rotationSpeed;
+
+                    const petalW = p.size * p.widthRatio;
+                    const petalH = p.size;
+                    drawPetalShape(ctx, p.x, p.y, petalW, petalH, p.rotation, p.color, p.opacity);
+
+                    // 重置
+                    if (p.y > height + 80) {
+                        const newP = createPetal();
+                        newP.y = -(Math.random() * 100 + 20);
+                        newP.x = Math.random() * width;
+                        Object.assign(p, newP);
+                    }
+                    if (p.x < -60) p.x = width + 60;
+                    if (p.x > width + 60) p.x = -60;
+                }
+
+                // --- 爆裂爱心 ---
+                for (let i = burstHearts.length - 1; i >= 0; i--) {
+                    const h = burstHearts[i];
+                    h.x += h.vx;
+                    h.y += h.vy;
+                    h.vy += 0.06;
+                    h.life -= h.decay;
+                    h.rotation += h.rotSpeed;
+                    if (h.life <= 0) {
+                        burstHearts.splice(i, 1);
+                        continue;
+                    }
+                    drawHeartShape(ctx, h.x, h.y, h.size, h.life, h.rotation);
+                }
+
+                requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+
+            // ========== 交互：点击/触摸产生爱心爆发 ==========
+            function handleInteraction(clientX, clientY) {
+                const count = isSmallMobile ? 6 : isMobile ? 10 : 16;
+                for (let i = 0; i < count; i++) {
+                    burstHearts.push(createBurstHeart(clientX, clientY));
+                }
+                // 限制爆发粒子总数
+                if (burstHearts.length > 80) {
+                    burstHearts.splice(0, burstHearts.length - 80);
+                }
+                // 添加涟漪
+                createRipple(clientX, clientY);
+            }
+
+            function createRipple(x, y) {
+                const ripple = document.createElement('div');
+                ripple.className = 'ripple';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                document.body.appendChild(ripple);
+                ripple.addEventListener('animationend', () => {
+                    ripple.remove();
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                handleInteraction(e.clientX, e.clientY);
+            });
+            document.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    const touch = e.touches[0];
+                    handleInteraction(touch.clientX, touch.clientY);
+                }
+            }, { passive: true });
+
+            // ========== 生成闪烁星星 ==========
+            function createStars() {
+                const container = document.getElementById('starsContainer');
+                const starCount = isSmallMobile ? 12 : isMobile ? 20 : 35;
+                container.innerHTML = '';
+                for (let i = 0; i < starCount; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'sparkle-star';
+                    star.style.left = Math.random() * 92 + '%';
+                    star.style.top = Math.random() * 90 + '%';
+                    star.style.animationDelay = Math.random() * 3 + 's';
+                    star.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                    star.style.width = (Math.random() * 3 + 2) + 'px';
+                    star.style.height = star.style.width;
+                    container.appendChild(star);
+                }
+            }
+            createStars();
+            window.addEventListener('resize', createStars);
+
+            // ========== 初始自动爆发（页面加载后） ==========
+            setTimeout(() => {
+                const cx = window.innerWidth / 2;
+                const cy = window.innerHeight / 2;
+                const count = isSmallMobile ? 8 : isMobile ? 14 : 22;
+                for (let i = 0; i < count; i++) {
+                    const h = createBurstHeart(cx + (Math.random() - 0.5) * 200, cy + (Math.random() - 0.5) * 150);
+                    h.size = Math.random() * 14 + 8;
+                    burstHearts.push(h);
+                }
+                if (burstHearts.length > 80) {
+                    burstHearts.splice(0, burstHearts.length - 80);
+                }
+            }, 800);
+
+            console.log('%c🌸 母亲节快乐！%c 愿天下母亲幸福安康 ❤️',
+                'font-size:18px;color:#ff6b9d;', 'font-size:14px;color:#ffd700;');
+            console.log('%c💐 感谢您的爱与付出，您是世界最美的风景。',
+                'font-size:13px;color:#ffb3c6;');
+        })();
+    </script>
+</body>
+</html>
